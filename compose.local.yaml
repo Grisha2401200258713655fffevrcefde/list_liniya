@@ -1,0 +1,15 @@
+# ONLY for local development and testing, not public production deployment.
+services:
+  shop:
+    build: .
+    restart: unless-stopped
+    environment:
+      SHOP_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      SHOP_DB: "/app/storage/shop.sqlite3"
+      SHOP_SECURE_COOKIE: "0"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - shop_data:/app/storage
+volumes:
+  shop_data:

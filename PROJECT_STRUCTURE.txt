@@ -1,0 +1,27 @@
+List_Liniya_7_3_Verified/
+  INSTALL_AND_RUN.bat       — первая установка Windows + создание администратора
+  RUN_WINDOWS.bat           — ежедневный запуск Windows
+  CREATE_ADMIN_WINDOWS.bat  — создать нового администратора
+  CREATE_EDITOR_WINDOWS.bat — создать отдельного редактора
+  CHECK_WINDOWS.bat         — автоматические тесты и проверка SQLite
+  BACKUP_WINDOWS.bat        — резервная копия SQLite
+  launch_local.py           — запуск с контролем занятого порта и готовности
+  check_database.py        — проверка рабочей БД только на чтение
+  server.py                 — FastAPI, авторизация, ACL и бизнес-логика
+  web/index.html            — страница витрины
+  web/app.js                — JS интерфейс /admin и /editor
+  web/style.css             — адаптивное оформление
+  web/assets/products/     — SVG-иллюстрации
+  seed/site.json            — данные при первом запуске
+  database/demo_shop.sqlite3 — образец SQLite без пользователей
+  database/demo_shop.sql   — SQL dump образца
+  database/SCHEMA.md       — схема таблиц
+  storage/shop.sqlite3     — автоматически созданная рабочая БД (НЕ в архиве)
+  tests/test_api.py         — базовые API тесты
+  tests/test_v7.py          — проверки редактора, администратора, безопасности
+  tests/browser_ui_v7.py   — браузерный тестовый адаптер
+  README.md                 — запуск и роли
+  QA_REPORT.md              — результаты проверок и ограничения
+
+SHOW_LOGINS_WINDOWS.bat - List user logins from the local database
+CHANGE_LOGIN_WINDOWS.bat - Change an existing login using account email
