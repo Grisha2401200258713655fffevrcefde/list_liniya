@@ -10,6 +10,17 @@
   const canAdmin=()=>viewer?.role==='admin';
   const canEdit=()=>['admin','editor'].includes(viewer?.role);
   async function api(path,opts={}){
+    if(location.hostname.endsWith('.github.io')){
+  if(path === 'site'){
+    const r = await fetch('../seed/site.json');
+    if(!r.ok) throw Error('Каталог недоступен');
+    return await r.json();
+  }
+  if(path === 'auth/me'){
+    return {user:null,csrf:null};
+  }
+  throw Error('Демоверсия: сервер недоступен');
+}
     const headers={'Content-Type':'application/json',...(csrf?{'X-CSRF-Token':csrf}:{})};
     const r=await fetch('/api/'+path,{credentials:'same-origin',...opts,headers:{...headers,...opts.headers}});
     let body;try{body=await r.json()}catch{body=null}
